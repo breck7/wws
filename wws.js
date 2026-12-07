@@ -328,6 +328,11 @@ editUrl https://github.com/breck7/wws/blob/main/wws.js
     await this.buildIndexPage()
   }
 
+  helpCommand() {
+    super.helpCommand()
+    return this.log(`Install entire thing with: wws fetch "*"\n`)
+  }
+
   updateCommand() {
     const isClone = Disk.exists(path.join(__dirname, ".git"))
     const command = isClone ? "git pull origin main" : "npm install -g breck7/wws"
