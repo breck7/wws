@@ -363,9 +363,9 @@ editUrl https://github.com/breck7/wws/blob/main/wws.js
     if (failed.length) process.exitCode = 1
   }
 
-  helpCommand() {
-    super.helpCommand()
-    return this.log(`Copy entire thing with: wws copy "*"\n`)
+  async allCommand() {
+    await this.init()
+    return this.copyCommand(this.matchFolders("*"))
   }
 
   updateCommand() {
@@ -416,7 +416,7 @@ editUrl https://github.com/breck7/wws/blob/main/wws.js
   }
 
   get welcomeMessage() {
-    return `\n🌎🌏📜 WELCOME TO WWS (v${WWS_VERSION})\n\n${this.count} root folders in ${this.wwsDir}`
+    return `\n🌎🌏📜 WELCOME TO WWS (v${WWS_VERSION})\n\nYou've copied ${this.count} folders out of ${this.folders.length}. Your copies are stored in ${this.wwsDir}`
   }
 }
 
