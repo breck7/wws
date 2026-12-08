@@ -18,6 +18,11 @@ node_modules/scroll/microlangs/changes.parsers
 
 thinColumns 1
 
+📦 0.31.0 12/07/2026
+🎉 renamed `fetch` to `copy`
+
+// This update completely done by hand. No AI. Still got it! Scroll FTW! - breck
+
 📦 0.30.2 11/16/2026
 🏥 `wws fetch` re-clones a folder that exists but is not a git clone (fixes "unborn branch" crash)
 

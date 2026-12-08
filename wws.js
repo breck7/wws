@@ -96,7 +96,7 @@ class WWSCli extends SimpleCLI {
     await wws.singlePassFuse()
     await wws.scrollProgram.load()
     const { concepts } = wws.scrollProgram
-    concepts.forEach(folder => (folder.fetched = Disk.exists(path.join(wwsDir, folder.name))))
+    concepts.forEach(folder => (folder.copied = Disk.exists(path.join(wwsDir, folder.name))))
     this.folders = concepts
   }
 
@@ -126,7 +126,7 @@ printTitle
 buildHtml
 
 center
-Your copy of WWS is stored in \`${wwsDir}\`. ${this.fetchedFolders.length}/${this.folders.length} folders fetched. WWS version: ${WWS_VERSION}.
+Your copy of WWS is stored in \`${wwsDir}\`. ${this.copiedFolders.length}/${this.folders.length} folders copied. WWS version: ${WWS_VERSION}.
 
 // todo: fix root includes in scroll and remove below.
 // Note: header.scroll is an importOnly file. Strip the importOnly line when inlining it here,
@@ -137,7 +137,7 @@ center
 datatable
  data
   rootName
-  ${this.fetchedFolders.map(folder => folder.name).join("\n  ")}
+  ${this.copiedFolders.map(folder => folder.name).join("\n  ")}
  compose tag <div class="iframeHolder"><div><a href="{rootName}/index.html">~{rootName}</a></div><iframe src="{rootName}/index.html" frameborder="0" allow="geolocation 'none'; autoplay 'none'"></iframe></div>
   printColumn tag
 
@@ -152,7 +152,7 @@ wwsSnippetsParser
   }
 
 thinColumns
-snippets ${this.fetchedFolders
+snippets ${this.copiedFolders
       .map(folder => {
         const settings = this.getFolderSettings(folder.name)
         const snippets = settings.get("snippets")
@@ -164,7 +164,7 @@ snippets ${this.fetchedFolders
  limit 5
 endColumns
 
-# Unfetched (${this.unfetchedFolders.length}): ${this.unfetchedFolders.map(folder => `${folder.name}`).join(" - ")}
+# Uncopied (${this.uncopiedFolders.length}): ${this.uncopiedFolders.map(folder => `${folder.name}`).join(" - ")}
 
 center
 editButton
@@ -175,21 +175,21 @@ editUrl https://github.com/breck7/wws/blob/main/wws.js
     await scrollCli.buildCommand(wwsDir)
   }
 
-  get fetchedFolders() {
-    return this.folders.filter(folder => folder.fetched)
+  get copiedFolders() {
+    return this.folders.filter(folder => folder.copied)
   }
 
-  get unfetchedFolders() {
-    return this.folders.filter(folder => !folder.fetched)
+  get uncopiedFolders() {
+    return this.folders.filter(folder => !folder.copied)
   }
 
   async listCommand() {
     await this.init()
     const table = new Particle(
       this.folders.map(folder => {
-        const { fetched, name, description } = folder
+        const { copied, name, description } = folder
         return {
-          " ": fetched ? "🟩" : "⬜️",
+          " ": copied ? "🟩" : "⬜️",
           Folder: name,
           Description: description
         }
@@ -202,7 +202,7 @@ editUrl https://github.com/breck7/wws/blob/main/wws.js
   }
 
   get count() {
-    return this.fetchedFolders.length
+    return this.copiedFolders.length
   }
 
   getFolderSettings(folderName) {
@@ -237,13 +237,13 @@ editUrl https://github.com/breck7/wws/blob/main/wws.js
     return "updated"
   }
 
-  async fetchFolder(folderName) {
+  async copyFolder(folderName) {
     const { wwsDir } = this
     const folder = this.getFolder(folderName)
     if (!folder) throw new Error(`No root folder '${folderName}' found.`)
     const rootFolder = path.join(wwsDir, folder.name)
     const warnings = []
-    this.log(`${Disk.exists(path.join(rootFolder, ".git")) ? "Updating" : "Fetching"} ${folderName}`)
+    this.log(`${Disk.exists(path.join(rootFolder, ".git")) ? "Updating" : "copying"} ${folderName}`)
     this.syncRepo(rootFolder, folder.source)
     const settingsParticle = this.getFolderSettings(folder.name)
     settingsParticle
@@ -305,15 +305,15 @@ editUrl https://github.com/breck7/wws/blob/main/wws.js
         const matches = this.matchFolders(command)
         if (!matches.length) return this.log(`No folders matching '${command}'.`)
         this.log(`Matching ${matches.length}: ${matches.join(", ")}`)
-        return this.fetchCommand(matches)
+        return this.copyCommand(matches)
       }
       const folder = this.getFolder(command)
-      if (folder) return this.fetchCommand([command])
+      if (folder) return this.copyCommand([command])
       const guess = this.closestFolder(command)
       if (guess) {
         if (process.stdin.isTTY) {
           const yes = await this.askYesNo(`Did you want '${guess}'? y/n `)
-          if (yes) return this.fetchCommand([guess])
+          if (yes) return this.copyCommand([guess])
           return
         }
         this.log(`No command '${command}'. Did you want '${guess}'? Try: wws ${guess}`)
@@ -324,11 +324,11 @@ editUrl https://github.com/breck7/wws/blob/main/wws.js
     return this.helpCommand()
   }
 
-  async fetchCommand(folderNames) {
+  async copyCommand(folderNames) {
     await this.init()
     let names = folderNames
     if (!folderNames.length) {
-      names = this.fetchedFolders.map(folder => folder.name)
+      names = this.copiedFolders.map(folder => folder.name)
     } else {
       const expanded = []
       for (const folderName of folderNames) {
@@ -343,7 +343,7 @@ editUrl https://github.com/breck7/wws/blob/main/wws.js
     const failed = []
     for (const folderName of names) {
       try {
-        const warnings = await this.fetchFolder(folderName)
+        const warnings = await this.copyFolder(folderName)
         if (warnings.length) {
           warned.push(folderName)
           warnings.forEach(warning => this.log(`  ⚠️  ${folderName} ${warning}`))
@@ -365,7 +365,7 @@ editUrl https://github.com/breck7/wws/blob/main/wws.js
 
   helpCommand() {
     super.helpCommand()
-    return this.log(`Install entire thing with: wws fetch "*"\n`)
+    return this.log(`Copy entire thing with: wws copy "*"\n`)
   }
 
   updateCommand() {
@@ -385,7 +385,7 @@ editUrl https://github.com/breck7/wws/blob/main/wws.js
 
   async deleteCommand(folderNames = []) {
     await this.init()
-    const { wwsDir, fetchedFolders } = this
+    const { wwsDir, copiedFolders } = this
 
     if (folderNames.length === 0) return this.log("❌ No folder names provided. Please specify folders to delete.")
 
