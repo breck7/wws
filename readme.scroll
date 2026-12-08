@@ -36,10 +36,11 @@ container 1200px
  style font-weight: 400; font-size: 1.15rem; margin: 0.75rem auto; max-width: 720px;
 center
 root.tsv
- limit 20
-  where tags includes featured
-   compose tag <div class="ogHolder"><div><a href="{web}">~{name}</a></div><a href="{web}"><object data="{web}/og.jpg" type="image/jpeg"><img src="{web}/og.png" alt="{name}" loading="lazy"></object></a></div>
-    printColumn tag
+ where tags includes featured
+  orderBy -upvotes
+   limit 20
+    compose tag <div class="ogHolder"><div><a href="{web}">~{name}</a></div><a href="{web}"><object data="{web}/og.jpg" type="image/jpeg"><img src="{web}/og.png" alt="{name}" loading="lazy"></object></a></div>
+     printColumn tag
 
 # Buy | Edit your folder
  style font-weight: 400; font-size: 1.15rem; margin: 0.75rem auto; max-width: 720px;

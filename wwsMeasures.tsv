@@ -4,5 +4,6 @@ description	40	200%	What is this folder about? Maximum 7 words.	No relationship 
 tags	40	200%	What labels apply to this folder?	featured	string		1.002	false			tags
 web	40	200%	What is the URL to this folder on World Wide Web?	https://kbay.breck.lol	string		1.01	false			
 source	40	200%	What is the URL to the source code for this folder?	https://github.com/breck7/kbay	string		1.02	false			
+upvotes	40	200%	How many upvotes does this folder have? We currently use GitHub stars as a proxy for this.	0	number		1.03	false			
 registered	40	200%	On what day was this folder name first registered?	11/16/2026	string		1.3	false			
 owner	40	200%	Best way to get in touch with human who owns this folder?	breck7@gmail.com	string		1.5	false			
