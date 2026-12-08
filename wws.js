@@ -217,38 +217,51 @@ editUrl https://github.com/breck7/wws/blob/main/wws.js
     return this.folders.find(folder => folder.name === folderName)
   }
 
+  run(command, cwd) {
+    return child_process.execSync(command, { cwd, stdio: ["ignore", "pipe", "pipe"] }).toString()
+  }
+
+  errorMessage(err) {
+    const stderr = err.stderr ? err.stderr.toString().trim() : ""
+    return (stderr || err.message || String(err)).split("\n").slice(0, 3).join(" ")
+  }
+
+  syncRepo(repoPath, source) {
+    if (!Disk.exists(path.join(repoPath, ".git"))) {
+      fs.rmSync(repoPath, { recursive: true, force: true })
+      this.run(`git clone --single-branch ${source} "${repoPath}"`)
+      return "cloned"
+    }
+    // Autostash so local edits don't block the pull.
+    this.run(`git pull --rebase --autostash origin`, repoPath)
+    return "updated"
+  }
+
   async fetchFolder(folderName) {
     const { wwsDir } = this
     const folder = this.getFolder(folderName)
-    if (!folder) return this.log(`\n👎 No root folder '${folderName}' found.`)
-    // mkdir the folder if it doesn't exist:
+    if (!folder) throw new Error(`No root folder '${folderName}' found.`)
     const rootFolder = path.join(wwsDir, folder.name)
-    const gitSource = folder.source
-    if (!Disk.exists(path.join(rootFolder, ".git"))) {
-      this.log(`Fetching ${folderName}`)
-      fs.rmSync(rootFolder, { recursive: true, force: true })
-      const cloneCommand = `git clone --single-branch ${gitSource} ${rootFolder}`
-      console.log(cloneCommand)
-      child_process.execSync(cloneCommand)
-    } else {
-      this.log(`Updating ${folderName}`)
-      child_process.execSync(`cd ${rootFolder} && git pull origin`)
-    }
-    child_process.execSync(`cd ${rootFolder} && scroll list | scroll build`)
-    // ditch subfolders?
+    const warnings = []
+    this.log(`${Disk.exists(path.join(rootFolder, ".git")) ? "Updating" : "Fetching"} ${folderName}`)
+    this.syncRepo(rootFolder, folder.source)
     const settingsParticle = this.getFolderSettings(folder.name)
     settingsParticle
       .filter(particle => particle.getLine().startsWith("subfolder"))
       .forEach(subfolder => {
         const subfolderName = sanitizeFolderName(subfolder.atoms[1])
-        const subfolderPath = path.join(rootFolder, subfolderName)
-        const sourceRepo = subfolder.atoms[2]
-        console.log(`Updating subfolder '${subfolderName}'`)
-        if (!Disk.exists(path.join(subfolderPath, ".git"))) {
-          fs.rmSync(subfolderPath, { recursive: true, force: true })
-          child_process.execSync(`git clone --single-branch ${sourceRepo} ${subfolderPath}`)
-        } else child_process.execSync(`cd ${subfolderPath} && git pull origin`)
+        try {
+          this.syncRepo(path.join(rootFolder, subfolderName), subfolder.atoms[2])
+        } catch (err) {
+          warnings.push(`subfolder ${subfolderName}: ${this.errorMessage(err)}`)
+        }
       })
+    try {
+      this.run(`scroll list | scroll build`, rootFolder)
+    } catch (err) {
+      warnings.push(`build: ${this.errorMessage(err)}`)
+    }
+    return warnings
   }
 
   closestFolder(query) {
@@ -313,19 +326,41 @@ editUrl https://github.com/breck7/wws/blob/main/wws.js
 
   async fetchCommand(folderNames) {
     await this.init()
+    let names = folderNames
     if (!folderNames.length) {
-      for (const folder of this.fetchedFolders) await this.fetchFolder(folder.name)
+      names = this.fetchedFolders.map(folder => folder.name)
     } else {
       const expanded = []
       for (const folderName of folderNames) {
         if (folderName.includes("*")) expanded.push(...this.matchFolders(folderName))
         else expanded.push(folderName)
       }
-      const unique = [...new Set(expanded)]
-      if (!unique.length) return this.log(`No folders matching.`)
-      for (const folderName of unique) await this.fetchFolder(folderName)
+      names = [...new Set(expanded)]
+      if (!names.length) return this.log(`No folders matching.`)
     }
-    await this.buildIndexPage()
+    const ok = []
+    const warned = []
+    const failed = []
+    for (const folderName of names) {
+      try {
+        const warnings = await this.fetchFolder(folderName)
+        if (warnings.length) {
+          warned.push(folderName)
+          warnings.forEach(warning => this.log(`  ⚠️  ${folderName} ${warning}`))
+        } else ok.push(folderName)
+      } catch (err) {
+        failed.push({ folderName, message: this.errorMessage(err) })
+        this.log(`  ❌ ${folderName}: ${this.errorMessage(err)}`)
+      }
+    }
+    try {
+      await this.buildIndexPage()
+    } catch (err) {
+      this.log(`❌ Index page build failed: ${this.errorMessage(err)}`)
+    }
+    this.log(`\n${ok.length} ok, ${warned.length} with warnings, ${failed.length} failed (of ${names.length}).`)
+    failed.forEach(({ folderName, message }) => this.log(`  ❌ ${folderName}: ${message}`))
+    if (failed.length) process.exitCode = 1
   }
 
   helpCommand() {
