@@ -12,14 +12,14 @@ commandDescriptionParser
 
 // Commands
 
-id fetch
-description If no params provided, fetch all folders previously fetched. If folder names provided, fetch those folders. Names may include * wildcards (e.g. *music, breck.*).
+id copy
+description If no params provided, copy all folders previously copied. If folder names provided, copy those folders. Names may include * wildcards (e.g. *music, breck.*).
 
 id help
 description Print available commands and stats about local copy.
 
 id list
-description List all of the available folders and whether they've been fetched or not.
+description List all of the available folders and whether they've been copied or not.
 
 id open
 description Open wws/index.html

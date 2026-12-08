@@ -10,9 +10,9 @@ From source:
 code
  git clone https://github.com/breck7/wws && cd wws && npm install --omit=dev && sudo npm install --omit=dev -g . && wws
 
-# Fetch sites
+# Copy sites
 code
- wws fetch scroll breck pldb
+ wws copy scroll breck pldb
 
 # Start local server
 code
