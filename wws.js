@@ -218,7 +218,9 @@ editUrl https://github.com/breck7/wws/blob/main/wws.js
   }
 
   run(command, cwd) {
-    return child_process.execSync(command, { cwd, stdio: ["ignore", "pipe", "pipe"] }).toString()
+    // Never let git stop and ask for a username/password; fail fast instead.
+    const env = { ...process.env, GIT_TERMINAL_PROMPT: "0", GIT_SSH_COMMAND: "ssh -o BatchMode=yes" }
+    return child_process.execSync(command, { cwd, env, stdio: ["ignore", "pipe", "pipe"] }).toString()
   }
 
   errorMessage(err) {
@@ -227,6 +229,17 @@ editUrl https://github.com/breck7/wws/blob/main/wws.js
   }
 
   syncRepo(repoPath, source) {
+    try {
+      return this._syncRepo(repoPath, source)
+    } catch (err) {
+      const stderr = err.stderr ? err.stderr.toString() : ""
+      if (/could not read Username|terminal prompts disabled|Authentication failed|Repository not found|Permission denied \(publickey\)/i.test(stderr))
+        throw new Error(`${source} is private or the URL is wrong`)
+      throw err
+    }
+  }
+
+  _syncRepo(repoPath, source) {
     if (!Disk.exists(path.join(repoPath, ".git"))) {
       fs.rmSync(repoPath, { recursive: true, force: true })
       this.run(`git clone --single-branch ${source} "${repoPath}"`)
