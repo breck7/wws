@@ -37,7 +37,7 @@ center
 root.tsv
  limit 20
   where tags includes featured
-   compose tag <div class="ogHolder"><div><a href="{web}">~{name}</a></div><a href="{web}"><img src="{image}" alt="{name}" loading="lazy" onerror="this.remove()"></a></div>
+   compose tag <div class="ogHolder"><div><a href="{web}">~{name}</a></div><a href="{web}"><img src="{web}/og.jpg" alt="{name}" loading="lazy" onerror="this.remove()"></a></div>
     printColumn tag
 
 # Buy | Edit your folder

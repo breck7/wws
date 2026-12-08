@@ -34,9 +34,3 @@ ownerParser
  extends abstractStringMeasureParser
  description Best way to get in touch with human who owns this folder?
  float sortIndex 1.5
-
-imageParser
- extends abstractUrlMeasureParser
- description Open graph image URL for the website homepage preview.
- float sortIndex 1.015
-
