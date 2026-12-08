@@ -18,7 +18,8 @@ css
  center > .scrollParagraph:empty { display: none; }
  center:has(.ogHolder) { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; text-align: left; }
  .ogHolder { min-width: 0; text-align: left; }
- .ogHolder img { width: 100%; height: 148px; object-fit: cover; border-radius: 6px; display: block; background: #e8ece9; }
+ .ogHolder object { pointer-events: none; }
+ .ogHolder object, .ogHolder img { width: 100%; height: 148px; object-fit: cover; border-radius: 6px; display: block; background: #e8ece9; }
  @media (min-width: 1100px) { center:has(.ogHolder) { grid-template-columns: repeat(5, 1fr); } }
  @media (min-width: 1500px) { center:has(.ogHolder) { grid-template-columns: repeat(7, 1fr); } }
  @media (max-width: 520px) { center:has(.ogHolder) { grid-template-columns: 1fr; } }
@@ -37,7 +38,7 @@ center
 root.tsv
  limit 20
   where tags includes featured
-   compose tag <div class="ogHolder"><div><a href="{web}">~{name}</a></div><a href="{web}"><img src="{web}/og.jpg" alt="{name}" loading="lazy" onerror="this.remove()"></a></div>
+   compose tag <div class="ogHolder"><div><a href="{web}">~{name}</a></div><a href="{web}"><object data="{web}/og.jpg" type="image/jpeg"><img src="{web}/og.png" alt="{name}" loading="lazy"></object></a></div>
     printColumn tag
 
 # Buy | Edit your folder
