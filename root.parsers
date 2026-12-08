@@ -25,6 +25,11 @@ sourceParser
  description What is the URL to the source code for this folder?
  float sortIndex 1.02
 
+upvotesParser
+ extends abstractIntegerMeasureParser
+ description How many upvotes does this folder have? We currently use GitHub stars as a proxy for this.
+ float sortIndex 1.03
+
 registeredParser
  extends abstractStringMeasureParser
  description On what day was this folder name first registered?
