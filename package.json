@@ -1,6 +1,6 @@
 {
   "name": "@breck/wws",
-  "version": "0.31.0",
+  "version": "0.32.0",
   "description": "World Wide Scroll",
   "main": "wws.js",
   "engines": {

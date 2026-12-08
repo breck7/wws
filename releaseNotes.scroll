@@ -18,6 +18,9 @@ node_modules/scroll/microlangs/changes.parsers
 
 thinColumns 1
 
+📦 0.32.0 12/08/2026
+🎉 added `all` command
+
 📦 0.31.0 12/07/2026
 🎉 renamed `fetch` to `copy`
 
