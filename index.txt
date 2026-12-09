@@ -27,9 +27,11 @@ Downloading WWS *is free*. Install now: `npm install -g breck7/wws && wws`.
 <div class="ogHolder"><div><a href="https://launchation.com">~knowbooks.launchation</a></div><a href="https://launchation.com"><object data="https://launchation.com/og.jpg" type="image/jpeg"><img src="https://launchation.com/og.png" alt="knowbooks.launchation" loading="lazy"></object></a></div>
 <div class="ogHolder"><div><a href="https://bujohnnyc.breck.lol">~breck.johnnyc</a></div><a href="https://bujohnnyc.breck.lol"><object data="https://bujohnnyc.breck.lol/og.jpg" type="image/jpeg"><img src="https://bujohnnyc.breck.lol/og.png" alt="breck.johnnyc" loading="lazy"></object></a></div>
 
-Buy | Edit your folder
- https://github.com/breck7/wws/blob/main/root.scroll Edit
- https://knowbooks.com/?knowbookId=wws Buy
-===========================================================================================================================
+Add a site
+ https://github.com/breck7/wws/blob/main/root.scroll Add a site
+==========================================================================
+
+Another insane production by @breckyunits
+ https://x.com/breckyunits @breckyunits
 
 Built with Scroll v180.0.1
