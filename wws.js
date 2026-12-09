@@ -310,7 +310,7 @@ editUrl https://github.com/breck7/wws/blob/main/wws.js
   // todo: upstream this
   async executeUsersInstructionsFromShell(args = [], userIsPipingInput = process.platform !== "win32" && fs.fstatSync(0).isFIFO()) {
     await this.init()
-    const command = args[0]
+    const command = args[0] === "up" ? "update" : args[0] // special case: "wws up" is a shortcut for "wws update"
     const commandName = `${command}${this.CommandFnDecoratorSuffix}`
     if (this[commandName]) return userIsPipingInput ? this._runCommandOnPipedStdIn(commandName) : this[commandName](args.slice(1))
     else if (command) {

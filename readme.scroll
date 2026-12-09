@@ -50,6 +50,6 @@ root.tsv
 scrollVersionLink
 
 // Skills
-// - Update a local install (git pulls the wws repo, including root.scroll): `wws update`.
+// - Update a local install (git pulls the wws repo, including root.scroll): `wws update` (shortcut: `wws up`).
 // - Did-you-mean: typing `wws music` with no exact match prompts for the closest folder (e.g. breck.music).
 // - Wildcards: `wws '*'` copies all folders; `wws '*music'` or `wws 'breck.*'` copies matches (quote so the shell does not expand `*`).
