@@ -1,5 +1,15 @@
 [
   {
+    "name": "ohbus",
+    "description": "Every O'ahu bus in real-time. Also radar, surf, clouds, sun times, and temperature.",
+    "tags": "featured",
+    "web": "https://worldwideweb.breck.lol",
+    "source": "https://github.com/breck7/ohbus",
+    "upvotes": 2,
+    "registered": "12/25/2026",
+    "owner": "breck7@gmail.com"
+  },
+  {
     "name": "www",
     "description": "Backup of the first website.",
     "tags": "featured",
@@ -50,12 +60,12 @@
     "owner": "breck7@gmail.com"
   },
   {
-    "name": "breck.bank",
-    "description": "You decide your balance.",
+    "name": "slips",
+    "description": "Financial organization solved.",
     "tags": "featured",
-    "web": "https://bank.breck.lol",
-    "source": "https://github.com/breck7/bank.breck.lol",
-    "upvotes": 0,
+    "web": "https://slip.breck.lol",
+    "source": "https://github.com/breck7/slips",
+    "upvotes": 1,
     "registered": "10/22/2026",
     "owner": "breck7@gmail.com"
   },
