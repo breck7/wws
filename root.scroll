@@ -1,5 +1,14 @@
 root.parsers
 
+name uncommon
+description One application for every accelerator.
+tags featured
+web https://uncommon.breck.lol
+source https://github.com/breck7/uncommon
+upvotes 1
+registered 12/25/2026
+owner breck7@gmail.com
+
 name ohbus
 description Every O'ahu bus in real-time. Also radar, surf, clouds, sun times, and temperature.
 tags featured
