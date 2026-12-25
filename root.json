@@ -63,7 +63,7 @@
     "name": "slips",
     "description": "Financial organization solved.",
     "tags": "featured",
-    "web": "https://slip.breck.lol",
+    "web": "https://slips.breck.lol",
     "source": "https://github.com/breck7/slips",
     "upvotes": 1,
     "registered": "10/22/2026",
@@ -88,16 +88,6 @@
     "upvotes": 1,
     "registered": "10/18/2026",
     "owner": "breck7@gmail.com"
-  },
-  {
-    "name": "knowbooks.launchation",
-    "description": "Better way to launch new products.",
-    "tags": "featured startups",
-    "web": "https://launchation.com",
-    "source": "https://github.com/breck7/launchation.com",
-    "upvotes": 0,
-    "registered": "10/18/2026",
-    "owner": "breck@knowbooks.com"
   },
   {
     "name": "knowbooks",
